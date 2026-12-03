@@ -32,3 +32,7 @@ See [[test-results-and-lessons|Test results and lessons]] for execution evidence
 - The approved extension specifies `courses(course_id, course_code, title)` and `course_books(course_id, book_id, requirement_type)` to represent the many-to-many course/book relation. The association uses a unique `(course_id, book_id)` pair, valid references to courses and existing books, and `requirement_type` values `required` or `recommended`. Source: `docs/llm-wiki/raw/specifications/004-university-textbook-store-approved.md`; originating proposal: `docs/llm-wiki/raw/proposal.md`.
 - The extension design keeps book attributes in the existing books relation and places `requirement_type` on the association, where it depends on the course-book pair. This is the approved 3NF rationale. Source: `docs/llm-wiki/raw/specifications/004-university-textbook-store-approved.md`.
 - Extension migrations, API behavior, and runtime enforcement are **Not verified**; the evidence establishes an approved specification, not implementation. Source: `docs/llm-wiki/raw/specifications/004-university-textbook-store-approved.md`.
+
+## Session 2 atomic purchase and FTS5
+
+See [[lab2-purchase-and-fts]] for the purchase transaction, transactional outbox, search index, and their source migrations and verification.

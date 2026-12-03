@@ -1,4 +1,5 @@
-import { getBookById, listBooks, listCategories, searchBooks, type Env } from "./books";
+import { getBookById, listBooks, listCategories, searchBooks, searchBooksFts, type Env } from "./books";
+import { handleOrders } from "./purchase";
 
 function json(body: unknown, status = 200): Response {
   return new Response(JSON.stringify(body), {
@@ -9,12 +10,13 @@ function json(body: unknown, status = 200): Response {
 
 export default {
   async fetch(request: Request, env: Env): Promise<Response> {
+    const url = new URL(request.url);
+    const path = url.pathname;
+    if (path === "/api/orders") return handleOrders(request, env.DB, env.WRITES_ENABLED);
+
     if (request.method !== "GET") {
       return json({ error: "Method not allowed" }, 405);
     }
-
-    const url = new URL(request.url);
-    const path = url.pathname;
 
     if (path === "/api/health") {
       try {
@@ -35,6 +37,9 @@ export default {
       if (!normalizedQuery) {
         return json({ error: "Search query is required" }, 400);
       }
+      const mode = url.searchParams.get("mode") ?? "like";
+      if (mode === "fts") return json(await searchBooksFts(env.DB, normalizedQuery));
+      if (mode !== "like") return json({ error: "Unsupported search mode" }, 400);
       return json(await searchBooks(env.DB, normalizedQuery));
     }
 

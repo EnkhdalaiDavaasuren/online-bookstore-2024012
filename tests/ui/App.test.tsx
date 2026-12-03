@@ -46,3 +46,15 @@ it("displays API errors and an unavailable database", async () => {
   expect((await screen.findByRole("alert")).textContent).toBe("Service unavailable");
   expect(await screen.findByText("Database unavailable")).toBeTruthy();
 });
+
+it("sends the selected full-text mode to the Worker", async () => {
+  const fetch = vi.fn(async (path: string) => Response.json(path === "/api/health" ? { status: "ok" } : [book]));
+  vi.stubGlobal("fetch", fetch);
+  render(<App />);
+  await screen.findByRole("heading", { name: book.title });
+  fireEvent.change(screen.getByLabelText("Search mode"), { target: { value: "fts" } });
+  fireEvent.change(screen.getByRole("searchbox"), { target: { value: "database" } });
+  fireEvent.click(screen.getByRole("button", { name: "Search" }));
+  await screen.findByRole("heading", { name: book.title });
+  expect(fetch.mock.calls.map(call => call[0])).toContain("/api/books/search?q=database&mode=fts");
+});

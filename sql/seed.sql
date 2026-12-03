@@ -2,7 +2,8 @@
 INSERT INTO categories (category_id, name, description) VALUES
     (1, 'Databases', 'Synthetic database and data-modeling titles'),
     (2, 'Computing', 'Synthetic general computing titles'),
-    (3, 'Literature', 'Synthetic fiction titles');
+    (3, 'Literature', 'Synthetic fiction titles')
+ON CONFLICT(category_id) DO NOTHING;
 
 INSERT INTO books (book_id, category_id, title, author, isbn, price_cents, stock) VALUES
     (1, 1, 'Database Foundations', 'Avery Example', '9780000000001', 2499, 8),
@@ -18,4 +19,9 @@ INSERT INTO books (book_id, category_id, title, author, isbn, price_cents, stock
     (11, 1, 'Database Security Essentials', 'Kai Example', '9780000000011', 3399, 4),
     (12, 1, 'Database Performance Notes', 'Lane Sample', '9780000000012', 2999, 5),
     (13, 2, 'Practical SQL Patterns', 'Morgan Demo', '9780000000013', 1899, 10),
-    (14, 3, 'The Paper Lantern', 'Nico Fictional', '9780000000014', 1599, 14);
+    (14, 3, 'The Paper Lantern', 'Nico Fictional', '9780000000014', 1599, 14)
+ON CONFLICT(book_id) DO NOTHING;
+
+INSERT INTO customers (customer_id, full_name, email, created_at)
+VALUES (1, 'Demo Customer', 'customer@example.invalid', '2026-12-03T00:00:00Z')
+ON CONFLICT(customer_id) DO NOTHING;

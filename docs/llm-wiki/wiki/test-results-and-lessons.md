@@ -34,3 +34,7 @@ See [[design-decisions|Design decisions]] for approved requirements and relation
 ## Extension verification status
 
 - The University Textbook Store relational requirements are approved in the specification snapshot. Extension implementation and tests are **Not verified**. Source: `docs/llm-wiki/raw/specifications/004-university-textbook-store-approved.md`.
+
+## Session 2 purchase and search
+
+See [[lab2-purchase-and-fts]] for the D1 trial counts, acceptance-criteria results, and browser evidence.

@@ -1,5 +1,6 @@
 export interface Env {
   DB: D1Database;
+  WRITES_ENABLED?: string;
 }
 
 export interface BookRecord {
@@ -48,5 +49,19 @@ export async function searchBooks(db: D1Database, query: string): Promise<BookRe
     "ORDER BY book_id ASC",
     "LIMIT 10",
   ].join(" ")).bind(query, query).all<BookRecord>();
+  return result.results;
+}
+
+export async function searchBooksFts(db: D1Database, query: string): Promise<BookRecord[]> {
+  const tokens = query.match(/[\p{L}\p{N}]+/gu);
+  if (!tokens) return [];
+  const expression = tokens.map(token => '"' + token + '"').join(" AND ");
+  const result = await db.prepare(`
+    SELECT b.book_id, b.category_id, b.title, b.author, b.isbn, b.price_cents, b.stock
+    FROM books_fts JOIN books b ON b.book_id = books_fts.rowid
+    WHERE books_fts MATCH ?
+    ORDER BY bm25(books_fts), b.book_id
+    LIMIT 10
+  `).bind(expression).all<BookRecord>();
   return result.results;
 }
