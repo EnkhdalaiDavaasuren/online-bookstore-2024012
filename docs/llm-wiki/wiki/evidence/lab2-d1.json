@@ -1,0 +1,81 @@
+[
+  {
+    "results": [
+      {
+        "book_id": 10,
+        "stock": 0,
+        "order_id": 1,
+        "status": "confirmed",
+        "quantity": 1,
+        "unit_price_cents": 4499,
+        "event_type": "order.created",
+        "published_at": null,
+        "processed_at": null
+      }
+    ],
+    "success": true,
+    "meta": {
+      "duration": 0
+    }
+  },
+  {
+    "results": [
+      {
+        "orders": 1,
+        "items": 1,
+        "events": 1
+      }
+    ],
+    "success": true,
+    "meta": {
+      "duration": 0
+    }
+  },
+  {
+    "results": [],
+    "success": true,
+    "meta": {
+      "duration": 0
+    }
+  },
+  {
+    "results": [
+      {
+        "id": 2,
+        "parent": 0,
+        "notused": 216,
+        "detail": "SCAN books"
+      }
+    ],
+    "success": true,
+    "meta": {
+      "duration": 0
+    }
+  },
+  {
+    "results": [
+      {
+        "id": 5,
+        "parent": 0,
+        "notused": 156,
+        "detail": "SCAN books_fts VIRTUAL TABLE INDEX 0:M2"
+      },
+      {
+        "id": 10,
+        "parent": 0,
+        "notused": 45,
+        "detail": "SEARCH b USING INTEGER PRIMARY KEY (rowid=?)"
+      },
+      {
+        "id": 24,
+        "parent": 0,
+        "notused": 0,
+        "detail": "USE TEMP B-TREE FOR ORDER BY"
+      }
+    ],
+    "success": true,
+    "meta": {
+      "duration": 1
+    }
+  }
+]

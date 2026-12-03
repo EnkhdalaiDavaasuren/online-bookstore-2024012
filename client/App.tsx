@@ -1,5 +1,6 @@
 import { useEffect, useState, type FormEvent } from "react";
 import type { BookRecord } from "../src/books";
+import { PurchaseForm } from "./PurchaseForm";
 
 type RequestState<T> =
   | { loading: true }
@@ -42,8 +43,14 @@ function BookInformation({ book }: { book: BookRecord }) {
   </>;
 }
 
-function BookDetail({ id, close }: { id: number; close: () => void }) {
-  const detail = useRequest<BookRecord>(`/api/books/${id}`);
+function BookDetail({ id, close, revision, refresh }: {
+  id: number;
+  close: () => void;
+  revision: number;
+  refresh: () => void;
+}) {
+  const detail = useRequest<BookRecord>(`/api/books/${id}`, revision);
+  const stock = !detail.loading && "data" in detail ? detail.data.stock : undefined;
   return <section className="detail" aria-label="Book details">
     <button type="button" onClick={close}>Back to results</button>
     {detail.loading ? <p role="status">Loading book details…</p> :
@@ -52,11 +59,13 @@ function BookDetail({ id, close }: { id: number; close: () => void }) {
         <BookInformation book={detail.data} />
         {detail.data.isbn && <p>ISBN {detail.data.isbn}</p>}
       </>}
+    <PurchaseForm bookId={id} stock={stock} refresh={refresh} />
   </section>;
 }
 
 export function App() {
   const [query, setQuery] = useState("");
+  const [fts, setFts] = useState(false);
   const [search, setSearch] = useState({ path: "/api/books", revision: 0 });
   const [selected, setSelected] = useState<number | null>(null);
   const books = useRequest<BookRecord[]>(search.path, search.revision);
@@ -69,7 +78,7 @@ export function App() {
   function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     if (!books.loading && query.trim()) {
-      load(`/api/books/search?q=${encodeURIComponent(query)}`);
+      load(`/api/books/search?q=${encodeURIComponent(query)}${fts ? "&mode=fts" : ""}`);
     }
   }
 
@@ -79,12 +88,20 @@ export function App() {
       <p role="status">{health.loading ? "Checking database…" :
         "error" in health ? "Database unavailable" : "Database connected"}</p>
     </header>
-    {selected !== null ? <BookDetail key={selected} id={selected} close={() => setSelected(null)} /> :
+    {selected !== null ? <BookDetail key={selected} id={selected} revision={search.revision}
+      refresh={() => load(search.path)} close={() => setSelected(null)} /> :
       <>
         <form onSubmit={submit}>
           <label>Search by title or author
             <input type="search" value={query} disabled={books.loading}
               onChange={event => setQuery(event.target.value)} />
+          </label>
+          <label>Search mode
+            <select value={fts ? "fts" : "like"} disabled={books.loading}
+              onChange={event => setFts(event.target.value === "fts")}>
+              <option value="like">SQL Search</option>
+              <option value="fts">Full-Text Search</option>
+            </select>
           </label>
           <button disabled={books.loading || !query.trim()}>Search</button>
           {search.path !== "/api/books" && <button type="button" disabled={books.loading}
