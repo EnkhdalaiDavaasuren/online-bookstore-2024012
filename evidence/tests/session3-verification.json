@@ -1,0 +1,15 @@
+{
+  "implementation_sha": "4ae12537672e239fef67a6e42d100b07f5f01a88",
+  "typecheck_exit": 0,
+  "build_exit": 0,
+  "integration_vitest_exit": 0,
+  "integration_tests_passed": 42,
+  "ui_vitest_exit": 0,
+  "ui_tests_passed": 10,
+  "vectorize": {
+    "name": "bookstore-books",
+    "dimensions": 384,
+    "vector_count": 14,
+    "processed_mutation": "14c3766d-aff5-4da6-a4ce-a8bc74588f46"
+  }
+}

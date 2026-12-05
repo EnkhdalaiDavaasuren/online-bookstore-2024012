@@ -1,5 +1,11 @@
 # Online Bookstore Change Log
 
+## CHG-009 — Session 3 course lookup clarification
+
+- Approved December 5, 2026. An unknown course returns HTTP 404. A known course without assignments returns an empty list.
+- The default shows all assigned textbooks with their required or recommended labels. The student approved this default for both the API and React view.
+- The lookup preserves the approved many-to-many model. The rules are recorded in `specs/004-university-textbook-store/spec.md` as AC-COURSE-06–07. Evidence appears in `docs/session3-report.md`.
+
 ## CHG-008 — Lab 0 health check and Lab 1 browser catalog
 
 - Status approved through T016–T021 on 2026-11-27.

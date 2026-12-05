@@ -1,0 +1,28 @@
+[
+  {
+    "results": [
+      {
+        "day": "2026-12-05",
+        "book_id": 13,
+        "qty_sold": 2
+      }
+    ],
+    "success": true,
+    "meta": {
+      "duration": 0
+    }
+  },
+  {
+    "results": [
+      {
+        "day": "2026-12-05",
+        "book_id": 13,
+        "qty_sold": 2
+      }
+    ],
+    "success": true,
+    "meta": {
+      "duration": 2
+    }
+  }
+]

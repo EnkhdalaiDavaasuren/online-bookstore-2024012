@@ -16,7 +16,7 @@ Independent check: A course lookup shows both assignment types and exactly match
 
 ## Verification and handoff
 
-- [ ] T007 Compare browser and API results to the direct JOIN using quickstart.md. Record both query outputs and the relation constraints in the combined Session 3 report and evidence.
+- [X] T007 Compare browser and API results to the direct JOIN using quickstart.md. Record both query outputs and the relation constraints in the combined Session 3 report and evidence.
 
 ## Dependencies
 

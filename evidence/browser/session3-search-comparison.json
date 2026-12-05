@@ -1,0 +1,156 @@
+[
+  {
+    "query": "database",
+    "sql": {
+      "status": 200,
+      "book_ids": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ]
+    },
+    "fts": {
+      "status": 200,
+      "book_ids": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        7,
+        8,
+        9,
+        10,
+        11
+      ]
+    },
+    "semantic": {
+      "status": 200,
+      "book_ids": [
+        7,
+        2,
+        3,
+        8,
+        1
+      ],
+      "scores": [
+        0.75074095,
+        0.73539114,
+        0.73155004,
+        0.7260001,
+        0.72036195
+      ]
+    }
+  },
+  {
+    "query": "SQL",
+    "sql": {
+      "status": 200,
+      "book_ids": [
+        13
+      ]
+    },
+    "fts": {
+      "status": 200,
+      "book_ids": [
+        13
+      ]
+    },
+    "semantic": {
+      "status": 200,
+      "book_ids": [
+        13,
+        7,
+        8,
+        3,
+        2
+      ],
+      "scores": [
+        0.7516194,
+        0.72726625,
+        0.7053232,
+        0.6995802,
+        0.69276386
+      ]
+    }
+  },
+  {
+    "query": "Beginner books for learning databases",
+    "sql": {
+      "status": 200,
+      "book_ids": []
+    },
+    "fts": {
+      "status": 200,
+      "book_ids": []
+    },
+    "semantic": {
+      "status": 200,
+      "book_ids": [
+        2,
+        7,
+        4,
+        8,
+        3
+      ],
+      "scores": [
+        0.7695335,
+        0.74739873,
+        0.72810024,
+        0.7172655,
+        0.7056737
+      ]
+    }
+  },
+  {
+    "query": "How to organize data",
+    "sql": {
+      "status": 200,
+      "book_ids": []
+    },
+    "fts": {
+      "status": 200,
+      "book_ids": []
+    },
+    "semantic": {
+      "status": 200,
+      "book_ids": [
+        7,
+        2,
+        1,
+        6,
+        8
+      ],
+      "scores": [
+        0.68172157,
+        0.6762022,
+        0.671468,
+        0.65446806,
+        0.65082777
+      ]
+    }
+  },
+  {
+    "query": "Books about financial reporting",
+    "sql": {
+      "status": 200,
+      "book_ids": []
+    },
+    "fts": {
+      "status": 200,
+      "book_ids": []
+    },
+    "semantic": {
+      "status": 200,
+      "book_ids": [],
+      "scores": []
+    }
+  }
+]

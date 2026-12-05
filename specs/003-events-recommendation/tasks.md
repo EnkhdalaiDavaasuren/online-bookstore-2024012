@@ -32,10 +32,14 @@ Independent check: An answer includes only verified books, opens current book de
 
 ## Verification and handoff
 
-- [ ] T013 After feature 004, run Core A and B checks and record SQL, test output, browser evidence, and the five search comparisons under evidence/. Record live service checks only after approved provisioning.
-- [ ] T014 Run Spec Kit convergence across both feature folders, then record traceability, browser results, the labeled fault exercise and Review 4 demo notes in docs/session3-report.md. Update the wiki index, log, design and evidence pages under docs/llm-wiki/wiki/ following WIKI-RULES.md.
-- [ ] T015 Stage Session 3 changes on an assignment branch and prepare the GitHub review handoff. Record the implementation SHA and link evidence in docs/session3-report.md and the PR.
+- [X] T013 After feature 004, run Core A and B checks and record SQL, test output, browser evidence, and the five search comparisons under evidence/. Record live service checks only after approved provisioning.
+- [X] T014 Run Spec Kit convergence across both feature folders, then record traceability, browser results, the labeled fault exercise and Review 4 demo notes in docs/session3-report.md. Update the wiki index, log, design and evidence pages under docs/llm-wiki/wiki/ following WIKI-RULES.md.
+- [X] T015 Stage Session 3 changes on an assignment branch and prepare the GitHub review handoff. Record the implementation SHA and link evidence in docs/session3-report.md and the PR.
 
 ## Dependencies
 
 T001–T002 establish the app and bindings. US1 and US2 can be verified independently after setup. US3 depends on US2 retrieval and rate limiting. For parallel work, US1 migration work and US2 retrieval work can proceed independently after setup. Integrate shared entry points sequentially. The first demonstrable increment is US1. The combined verification follows 004.
+
+## Convergence
+
+- [ ] T016 When the student deploys the Worker, verify the deployed Queue, Cron and HTTP 429 behavior from wrangler.jsonc and add results to docs/session3-report.md. Session 3 used local Queue, Cron, D1 and rate limiting with live Workers AI and Vectorize.

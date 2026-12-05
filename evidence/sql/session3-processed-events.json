@@ -1,0 +1,40 @@
+[
+  {
+    "results": [
+      {
+        "event_id": 1,
+        "processed_at": "2026-12-05T08:04:54.226Z"
+      },
+      {
+        "event_id": 2,
+        "processed_at": "2026-12-05T08:05:17.500Z"
+      }
+    ],
+    "success": true,
+    "meta": {
+      "duration": 0
+    }
+  },
+  {
+    "results": [
+      {
+        "order_event_id": 1,
+        "order_id": 1,
+        "event_type": "order.created",
+        "published_at": "2026-12-05T08:04:53.203Z",
+        "processed_at": "2026-12-05T08:04:54.226Z"
+      },
+      {
+        "order_event_id": 2,
+        "order_id": 2,
+        "event_type": "order.created",
+        "published_at": "2026-12-05T08:05:16.491Z",
+        "processed_at": "2026-12-05T08:05:17.500Z"
+      }
+    ],
+    "success": true,
+    "meta": {
+      "duration": 0
+    }
+  }
+]

@@ -22,3 +22,5 @@ No Ingest, Query, or Lint operation has been run yet.
 
 
 - 2026-12-03 — Added [[lab2-purchase-and-fts]] with the approved Session 2 requirements, actual D1 and browser evidence, and concurrency results.
+
+- 2026-12-05 â€” Added [[lab3-events-search-and-textbooks]] and checked its source paths and Review 4 evidence.
