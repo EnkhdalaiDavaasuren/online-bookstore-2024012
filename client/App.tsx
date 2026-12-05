@@ -4,6 +4,7 @@ import { PurchaseForm } from "./PurchaseForm";
 import { ExtensionPanel } from "./ExtensionPanel";
 import { RecommendationPanel } from "./RecommendationPanel";
 import { SemanticSearch } from "./SemanticSearch";
+import { FeatureResults } from "./FeatureResults";
 
 const sections = ["Catalog", "Semantic search", "Recommendations", "Courses"] as const;
 
@@ -57,7 +58,7 @@ function BookDetail({ id, close, revision, refresh }: {
   const detail = useRequest<BookRecord>(`/api/books/${id}`, revision);
   const stock = !detail.loading && "data" in detail ? detail.data.stock : undefined;
   return <section className="detail" aria-label="Book details">
-    <button type="button" onClick={close}>Back to results</button>
+    <button className="secondary-button" type="button" onClick={close}>Back to results</button>
     {detail.loading ? <p role="status">Loading book details…</p> :
       "error" in detail ? <p role="alert">{detail.error}</p> :
       <>
@@ -88,27 +89,35 @@ export function App() {
     }
   }
 
-  return <main>
-    <header>
-      <h1>Online Bookstore</h1>
-      <p role="status">{health.loading ? "Checking database…" :
-        "error" in health ? "Database unavailable" : "Database connected"}</p>
+  return <>
+    <header className="site-header">
+      <div className="site-bar">
+        <span className="site-name"><span className="brand-mark" aria-hidden="true" />Online Bookstore</span>
+        <nav aria-label="Bookstore sections" className="bookstore-sections">
+          {sections.map(name => <button key={name} type="button"
+            aria-pressed={section === name} onClick={() => { setSelected(null); setSection(name); }}>
+            {name}
+          </button>)}
+        </nav>
+        <p className="database-status" data-health={health.loading ? "checking" : "error" in health ? "error" : "ok"}
+          role="status">{health.loading ? "Checking database…" :
+            "error" in health ? "Database unavailable" : "Database connected"}</p>
+      </div>
     </header>
-    <nav aria-label="Bookstore sections" className="bookstore-sections">
-      {sections.map(name => <button key={name} type="button"
-        aria-pressed={section === name} onClick={() => { setSelected(null); setSection(name); }}>
-        {name}
-      </button>)}
-    </nav>
+    <main>
     {selected !== null ? <BookDetail key={selected} id={selected} revision={search.revision}
       refresh={() => load(search.path)} close={() => setSelected(null)} /> :
       null}
     <div hidden={selected !== null}>
+      <div className={section === "Catalog" ? "catalog-heading" : "section-heading"}>
+        <h1>{section === "Catalog" ? "Browse the catalog" : section}</h1>
+        {section === "Catalog" && <div className="shelf-art" aria-hidden="true"><i /><i /><i /></div>}
+      </div>
       {section === "Semantic search" && <SemanticSearch onSelect={setSelected} />}
       {section === "Recommendations" && <RecommendationPanel onSelect={setSelected} />}
       {section === "Courses" && <ExtensionPanel onSelect={setSelected} />}
-    {section === "Catalog" && <>
-        <form onSubmit={submit}>
+      {section === "Catalog" && <>
+        <form className="catalog-search" onSubmit={submit}>
           <label>Search by title or author
             <input type="search" value={query} disabled={books.loading}
               onChange={event => setQuery(event.target.value)} />
@@ -121,20 +130,15 @@ export function App() {
             </select>
           </label>
           <button disabled={books.loading || !query.trim()}>Search</button>
-          {search.path !== "/api/books" && <button type="button" disabled={books.loading}
+          {search.path !== "/api/books" && <button className="secondary-button" type="button" disabled={books.loading}
             onClick={() => { setQuery(""); load("/api/books"); }}>Show all books</button>}
         </form>
         {books.loading ? <p role="status">Loading books…</p> :
           "error" in books ? <p role="alert">{books.error}</p> :
           books.data.length === 0 ? <p role="status">No books found.</p> :
-          <section className="catalog" aria-label="Books">
-            {books.data.map(book => <article key={book.book_id}>
-              <BookInformation book={book} />
-              <button type="button" aria-label={`View details for ${book.title}`}
-                onClick={() => setSelected(book.book_id)}>View details</button>
-            </article>)}
-          </section>}
+          <FeatureResults books={books.data} onSelect={setSelected} label="Books" />}
       </>}
     </div>
-  </main>;
+    </main>
+  </>;
 }

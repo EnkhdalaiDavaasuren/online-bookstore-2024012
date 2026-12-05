@@ -37,20 +37,24 @@ export function useFeatureRequest<T>() {
 
 const usd = new Intl.NumberFormat("en-US", { style: "currency", currency: "USD" });
 
-export function FeatureResults({ books, onSelect }: {
+export function FeatureResults({ books, onSelect, label = "Results" }: {
   books: (BookRecord & { score?: number; reason?: string; requirement_type?: string })[];
   onSelect: (id: number) => void;
+  label?: string;
 }) {
-  return <section className="catalog" aria-label="Results">
-    {books.map(book => <article key={book.book_id}>
+  return <section className="catalog" aria-label={label}>
+    {books.map(book => <article className="book-card" key={book.book_id}>
+      <div className="book-art" aria-hidden="true"><span /></div>
+      <div className="book-card-content">
       <h2>{book.title}</h2>
       <p>{book.author}</p>
       <p>{usd.format(book.price_cents / 100)} · {book.stock ? `${book.stock} in stock` : "Sold out"}</p>
-      {book.requirement_type && <p>{book.requirement_type === "required" ? "Required" : "Recommended"}</p>}
+      {book.requirement_type && <p className="assignment-type">{book.requirement_type === "required" ? "Required" : "Recommended"}</p>}
       {book.reason ? <p>{book.reason}</p> : book.score !== undefined && <p>Similarity {book.score.toFixed(2)}</p>}
       <button type="button" aria-label={`View details for ${book.title}`} onClick={() => onSelect(book.book_id)}>
-        View details
+        View details <span aria-hidden="true">→</span>
       </button>
+      </div>
     </article>)}
   </section>;
 }
