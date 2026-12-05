@@ -52,7 +52,7 @@ function replay(order: StoredOrder, input: Purchase) {
   return receipt(order, 200);
 }
 
-async function purchase(db: D1Database, input: Purchase): Promise<Response> {
+async function purchase(db: D1Database, input: Purchase, committed?: (orderId: number) => void): Promise<Response> {
   const { customerId, bookId, qty, requestKey } = input;
   const existing = await findOrder(db, requestKey);
   if (existing) return replay(existing, input);
@@ -86,16 +86,18 @@ async function purchase(db: D1Database, input: Purchase): Promise<Response> {
 
   const order = await findOrder(db, requestKey);
   if (!order) throw new Error("Receipt unavailable");
+  committed?.(order.orderId);
   return receipt(order, 201);
 }
 
-export async function handleOrders(request: Request, db: D1Database, writesEnabled?: string) {
+export async function handleOrders(request: Request, db: D1Database, writesEnabled?: string,
+  committed?: (orderId: number) => void) {
   if (request.method !== "POST") return error(405, "METHOD_NOT_ALLOWED", "Use POST to purchase a book.");
   if (writesEnabled !== "true") return error(403, "WRITES_DISABLED", "Purchases are disabled.");
   const input = parsePurchase(await request.json().catch(() => undefined));
   if (!input) return error(400, "INVALID_INPUT", "Provide a customer, book, positive quantity, and request key.");
   try {
-    return await purchase(db, input);
+    return await purchase(db, input, committed);
   } catch {
     return error(500, "INTERNAL_ERROR", "Purchase could not be completed. Retry with the same request key.");
   }

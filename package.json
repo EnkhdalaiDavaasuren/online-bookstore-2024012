@@ -13,6 +13,7 @@
     "build": "esbuild client/main.tsx --bundle --jsx=automatic --outfile=public/assets/app.js",
     "generate-types": "wrangler types",
     "test:unit": "vitest run --config vitest.config.ts",
+    "test:integration": "npm run test:unit",
     "test:ui": "vitest run --config vitest.ui.config.ts"
   },
   "devDependencies": {
