@@ -25,6 +25,8 @@ As a university student, I want to find textbooks by course code so that I can i
 3. **AC-COURSE-03**: Given an association already exists, when the same (`course_id`, `book_id`) association is attempted again, the database rejects the duplicate and retains at most one such association.
 4. **AC-COURSE-04**: Given an association references a nonexistent course or book, when that association is stored, the database rejects it through foreign-key enforcement.
 5. **AC-COURSE-05**: Given a course-book association, when its `requirement_type` is stored, only `required` or `recommended` is accepted.
+6. **AC-COURSE-06**: Looking up an unknown course returns HTTP 404. Looking up a known course with no assignments returns HTTP 200 and an empty list.
+7. **AC-COURSE-07**: The default course view returns all assigned books, including both required and recommended books, with each assignment type visible.
 
 ## Scope
 
@@ -55,6 +57,7 @@ As a university student, I want to find textbooks by course code so that I can i
 - **FR-006**: Every course-book association MUST reference an existing course and an existing book.
 - **FR-007**: A lookup for a course with no associated textbooks MUST return an empty list and MUST NOT return unrelated books.
 - **FR-008**: Course-book lookup results MUST identify the associated book and its requirement type. Existing book records remain the source of book attributes such as price and stock.
+- **FR-009**: The default lookup and React view MUST include both required and recommended assignments. An unknown course MUST return HTTP 404.
 
 ### Key Entities
 

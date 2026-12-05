@@ -1,0 +1,61 @@
+RUN  v5.1.1 C:/Users/dell/Desktop/MIU/MIU Courses (2026)/Database Theory/Assignments/online-bookstore-2024012
+
+ ✓ tests/integration/health.test.ts > reports a successful query against the configured D1 binding 150ms
+ ✓ tests/integration/health.test.ts > returns a public error when D1 is unavailable 35ms
+ ✓ tests/integration/search.test.ts > GET /api/books/search > AC-SEARCH-01 matches title or author substrings and orders by book ID 1424ms
+ ✓ tests/integration/categories.test.ts > GET /api/categories > returns every category in ascending category_id order with all approved fields 1357ms
+ ✓ tests/integration/recommendations.test.ts > filters invented IDs and uses current D1 facts 170ms
+ ✓ tests/integration/book-details.test.ts > GET /api/books/:id > returns the requested book with every approved field 1091ms
+ ✓ tests/integration/recommendations.test.ts > returns explicit no-match and skips generation when no verified books exist 115ms
+ ✓ tests/integration/recommendations.test.ts > rate-limits both endpoints before invoking AI and identifies unavailable bindings 25ms
+ ✓ tests/integration/courses.test.ts > returns exactly the assigned books and both assignment types by default 491ms
+ ✓ tests/integration/purchase.test.ts > purchase API > commits stock, order, item and one outbox event, then replays the historical price 668ms
+ ✓ tests/integration/books-list.test.ts > GET /api/books > returns every book once in ascending book_id order without a result cap 1525ms
+stderr | tests/integration/order-events.test.ts > recovers a failed post-commit publication and projects duplicate deliveries once
+Order event left for scheduled publication
+
+ ✓ tests/integration/book-details.test.ts > GET /api/books/:id > returns the exact approved JSON error for an unknown ID 805ms
+ ✓ tests/integration/courses.test.ts > rejects duplicate, orphan and invalid assignments 918ms
+ ✓ tests/integration/database.test.ts > initial D1 schema constraints > enforces primary keys on all six tables 2612ms
+ ✓ tests/integration/search.test.ts > GET /api/books/search > AC-SEARCH-02 returns the same ordered results for ASCII case variants 1028ms
+ ✓ tests/integration/purchase.test.ts > purchase API > rejects sold-out, malformed, and missing-reference purchases without mutation 1043ms
+ ✓ tests/integration/order-events.test.ts > recovers a failed post-commit publication and projects duplicate deliveries once 1497ms
+ ✓ tests/integration/purchase.test.ts > purchase API > rolls back all preceding writes when event insertion fails 524ms
+ ✓ tests/integration/book-details.test.ts > GET /api/books/:id > binds the path ID as data rather than SQL syntax 884ms
+ ✓ tests/integration/books-list.test.ts > GET /api/books > returns [] when the catalog is empty 1770ms
+ ✓ tests/integration/search.test.ts > GET /api/books/search > AC-SEARCH-03 returns an empty list when nothing matches 1132ms
+ ✓ tests/integration/database.test.ts > initial D1 schema constraints > enforces unique category names, non-null ISBNs, customer emails, and request keys 1623ms
+ ✓ tests/integration/categories.test.ts > GET /api/categories > has no result cap or pagination 2796ms
+ ✓ tests/integration/database.test.ts > initial D1 schema constraints > enforces category name and book monetary/stock checks 902ms
+ ✓ tests/integration/categories.test.ts > GET /api/categories > returns [] when no categories exist 1181ms
+ ✓ tests/integration/search.test.ts > GET /api/books/search > AC-SEARCH-04 returns at most the first ten matches by ascending book ID 2481ms
+ ✓ tests/integration/books-list.test.ts > GET /api/books > returns more than ten books when the catalog has more than ten 2969ms
+ ✓ tests/integration/database.test.ts > initial D1 schema constraints > enforces order status, order item quantity/price, and event type checks 1779ms
+ ✓ tests/integration/search.test.ts > GET /api/books/search > AC-SEARCH-05 returns HTTP 400 and a JSON error for missing and empty q 923ms
+ ✓ tests/integration/books-list.test.ts > GET /api/books > includes all approved book fields and keeps a missing ISBN as null 762ms
+ ✓ tests/integration/database.test.ts > initial D1 schema constraints > enforces foreign keys for books, orders, line items, and order events 832ms
+ ✓ tests/integration/search.test.ts > GET /api/books/search > AC-SEARCH-06 trims surrounding whitespace and preserves the exact ordered results 699ms
+ ✓ tests/integration/search.test.ts > GET /api/books/search > returns the complete approved book fields, preserving a null ISBN 1090ms
+ ✓ tests/integration/search.test.ts > GET /api/books/search > matches wildcard characters literally and binds hostile query text as data 764ms
+stdout | tests/integration/purchase-concurrency.test.ts > protects the last copy in 20 independent trials with CHECK and batch
+CHECK + batch: 20/20 correct, 0 oversold, 0 partial
+
+ ✓ tests/integration/purchase-concurrency.test.ts > protects the last copy in 20 independent trials with CHECK and batch 10001ms
+ ✓ tests/integration/search.test.ts > GET /api/books/search > routes the static search path before the dynamic book-ID path 651ms
+ ✓ tests/integration/purchase-concurrency.test.ts > commits only one order when two requests race with the same key 162ms
+ ✓ tests/integration/purchase-disabled.test.ts > rejects writes by default before processing the body 361ms
+ ✓ tests/integration/fts-search.test.ts > backfills existing books and synchronizes changes while preserving substring search 1006ms
+ ✓ tests/integration/semantic.test.ts > embeds natural language, drops stale references, and hydrates current facts in rank order 176ms
+stdout | tests/integration/purchase-concurrency.test.ts > reproduces unsafe purchases without a batch (CHECK=false)
+CHECK=false, no batch: 0/20 correct, 20 oversold, 0 partial
+
+ ✓ tests/integration/purchase-concurrency.test.ts > reproduces unsafe purchases without a batch (CHECK=false) 13420ms
+stdout | tests/integration/purchase-concurrency.test.ts > reproduces unsafe purchases without a batch (CHECK=true)
+CHECK=true, no batch: 0/20 correct, 0 oversold, 20 partial
+
+ ✓ tests/integration/purchase-concurrency.test.ts > reproduces unsafe purchases without a batch (CHECK=true) 8739ms
+
+ Test Files  14 passed (14)
+      Tests  42 passed (42)
+   Start at  17:10:38
+   Duration  51.67s (tests 61%, import 38%, transform 1%)

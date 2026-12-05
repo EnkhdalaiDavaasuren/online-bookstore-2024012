@@ -25,3 +25,16 @@ ON CONFLICT(book_id) DO NOTHING;
 INSERT INTO customers (customer_id, full_name, email, created_at)
 VALUES (1, 'Demo Customer', 'customer@example.invalid', '2026-12-03T00:00:00Z')
 ON CONFLICT(customer_id) DO NOTHING;
+
+INSERT INTO courses (course_id, course_code, title) VALUES
+    (1, 'DT301', 'Database Theory and Application'),
+    (2, 'CS205', 'Applied SQL'),
+    (3, 'CS300', 'Independent Study')
+ON CONFLICT(course_id) DO NOTHING;
+
+INSERT INTO course_books (course_id, book_id, requirement_type) VALUES
+    (1, 1, 'required'),
+    (1, 4, 'recommended'),
+    (2, 1, 'recommended'),
+    (2, 13, 'required')
+ON CONFLICT(course_id, book_id) DO NOTHING;

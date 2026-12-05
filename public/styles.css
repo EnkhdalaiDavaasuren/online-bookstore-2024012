@@ -14,3 +14,6 @@ button:disabled { opacity: .6; cursor: default; }
 article, .detail { background: white; border: 1px solid #c7d2c8; border-radius: .6rem; padding: 1.25rem; }
 article h2 { margin-top: 0; font: bold 1.4rem/1.2 Georgia, serif; }
 [role="alert"] { color: #9d281c; }
+.bookstore-sections { display: flex; flex-wrap: wrap; gap: .5rem; margin-bottom: 1.5rem; }
+.bookstore-sections button[aria-pressed="false"] { background: transparent; color: #235940; }
+select { font: inherit; padding: .55rem; border-radius: .35rem; border: 1px solid #66796a; }

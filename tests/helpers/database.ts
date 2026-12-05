@@ -6,6 +6,10 @@ const timestamp = "2026-11-20T00:00:00.000Z";
 
 export async function clearDatabase(): Promise<void> {
   for (const sql of [
+    "DELETE FROM processed_events",
+    "DELETE FROM sales_daily",
+    "DELETE FROM course_books",
+    "DELETE FROM courses",
     "DELETE FROM order_events",
     "DELETE FROM order_items",
     "DELETE FROM orders",

@@ -1,0 +1,32 @@
+{
+  "before": [
+    {
+      "order_event_id": 3,
+      "published_at": null,
+      "processed_at": null
+    }
+  ],
+  "first_scheduled_response": "Ran scheduled event",
+  "after": [
+    {
+      "order_event_id": 3,
+      "published_at": "2026-12-05T08:09:49.328Z",
+      "processed_at": "2026-12-05T08:09:50.337Z"
+    }
+  ],
+  "sales": [
+    {
+      "day": "2026-12-05",
+      "book_id": 14,
+      "qty_sold": 1
+    }
+  ],
+  "empty_scheduled_response": "Ran scheduled event",
+  "sales_after_empty_drain": [
+    {
+      "day": "2026-12-05",
+      "book_id": 14,
+      "qty_sold": 1
+    }
+  ]
+}

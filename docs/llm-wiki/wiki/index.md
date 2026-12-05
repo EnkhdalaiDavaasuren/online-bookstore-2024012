@@ -9,3 +9,5 @@
 - [[log|Wiki log]] — Append-only ingestion and lint operation history. Source inventory: `docs/llm-wiki/raw/proposal.md` and the four evidence snapshots listed above.
 
 - [[lab2-purchase-and-fts]] � Session 2 design, acceptance-criteria results, concurrency experiments, and local evidence.
+
+- [[lab3-events-search-and-textbooks]] — Queue recovery, semantic retrieval, grounded recommendations, course assignments and verification evidence.

@@ -1,0 +1,39 @@
+{
+  "recommendation": {
+    "status": "ok",
+    "books": [
+      {
+        "book_id": 2,
+        "category_id": 1,
+        "title": "Database Design Basics",
+        "author": "Blake Sample",
+        "isbn": "9780000000002",
+        "price_cents": 3199,
+        "stock": 5,
+        "score": 0.6190338,
+        "reason": "Related to the subject you asked about."
+      },
+      {
+        "book_id": 13,
+        "category_id": 2,
+        "title": "Practical SQL Patterns",
+        "author": "Morgan Demo",
+        "isbn": "9780000000013",
+        "price_cents": 1899,
+        "stock": 8,
+        "score": 0.61694133,
+        "reason": "A starting point for this topic."
+      }
+    ],
+    "explanation": "Suggested books from the catalog."
+  },
+  "opened_detail": {
+    "book_id": 2,
+    "category_id": 1,
+    "title": "Database Design Basics",
+    "author": "Blake Sample",
+    "isbn": "9780000000002",
+    "price_cents": 3199,
+    "stock": 5
+  }
+}

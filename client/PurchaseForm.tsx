@@ -1,5 +1,6 @@
 import { useRef, useState, type FormEvent } from "react";
 import type { Receipt } from "../src/purchase";
+import { OrderEventStatus } from "./OrderEventStatus";
 
 type PendingPurchase = { customerId: number; bookId: number; qty: number; requestKey: string };
 
@@ -22,7 +23,7 @@ export function PurchaseForm({ bookId, stock, refresh }: {
   const [pending, setPending] = useState<PendingPurchase>();
   const [busy, setBusy] = useState(false);
   const [message, setMessage] = useState("");
-  const [receipt, setReceipt] = useState<Receipt>();
+  const [completed, setCompleted] = useState<{ receipt: Receipt; requestKey: string }>();
   const submitting = useRef(false);
 
   async function submit(event: FormEvent<HTMLFormElement>) {
@@ -42,7 +43,7 @@ export function PurchaseForm({ bookId, stock, refresh }: {
         body: JSON.stringify(purchase),
       });
       if (response.ok) {
-        setReceipt(await response.json() as Receipt);
+        setCompleted({ receipt: await response.json() as Receipt, requestKey: purchase.requestKey });
         setPending(undefined);
         refresh();
         return;
@@ -78,6 +79,10 @@ export function PurchaseForm({ bookId, stock, refresh }: {
       </button>
     </form>
     {message && <p role="alert">{message}</p>}
-    {receipt && <OrderReceipt receipt={receipt} />}
+    {completed && <>
+      <OrderReceipt receipt={completed.receipt} />
+      <OrderEventStatus key={completed.receipt.orderId} orderId={completed.receipt.orderId}
+        requestKey={completed.requestKey} />
+    </>}
   </>;
 }

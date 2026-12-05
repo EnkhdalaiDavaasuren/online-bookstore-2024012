@@ -1,6 +1,11 @@
 import { useEffect, useState, type FormEvent } from "react";
 import type { BookRecord } from "../src/books";
 import { PurchaseForm } from "./PurchaseForm";
+import { ExtensionPanel } from "./ExtensionPanel";
+import { RecommendationPanel } from "./RecommendationPanel";
+import { SemanticSearch } from "./SemanticSearch";
+
+const sections = ["Catalog", "Semantic search", "Recommendations", "Courses"] as const;
 
 type RequestState<T> =
   | { loading: true }
@@ -68,6 +73,7 @@ export function App() {
   const [fts, setFts] = useState(false);
   const [search, setSearch] = useState({ path: "/api/books", revision: 0 });
   const [selected, setSelected] = useState<number | null>(null);
+  const [section, setSection] = useState<typeof sections[number]>("Catalog");
   const books = useRequest<BookRecord[]>(search.path, search.revision);
   const health = useRequest<{ status: "ok" }>("/api/health");
 
@@ -88,9 +94,20 @@ export function App() {
       <p role="status">{health.loading ? "Checking database…" :
         "error" in health ? "Database unavailable" : "Database connected"}</p>
     </header>
+    <nav aria-label="Bookstore sections" className="bookstore-sections">
+      {sections.map(name => <button key={name} type="button"
+        aria-pressed={section === name} onClick={() => { setSelected(null); setSection(name); }}>
+        {name}
+      </button>)}
+    </nav>
     {selected !== null ? <BookDetail key={selected} id={selected} revision={search.revision}
       refresh={() => load(search.path)} close={() => setSelected(null)} /> :
-      <>
+      null}
+    <div hidden={selected !== null}>
+      {section === "Semantic search" && <SemanticSearch onSelect={setSelected} />}
+      {section === "Recommendations" && <RecommendationPanel onSelect={setSelected} />}
+      {section === "Courses" && <ExtensionPanel onSelect={setSelected} />}
+    {section === "Catalog" && <>
         <form onSubmit={submit}>
           <label>Search by title or author
             <input type="search" value={query} disabled={books.loading}
@@ -118,5 +135,6 @@ export function App() {
             </article>)}
           </section>}
       </>}
+    </div>
   </main>;
 }

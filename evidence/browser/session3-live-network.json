@@ -1,0 +1,27 @@
+[
+  {
+    "method": "GET",
+    "path": "/api/books",
+    "status": 200
+  },
+  {
+    "method": "GET",
+    "path": "/api/health",
+    "status": 200
+  },
+  {
+    "method": "GET",
+    "path": "/api/books/semantic",
+    "status": 200
+  },
+  {
+    "method": "POST",
+    "path": "/api/recommendations",
+    "status": 200
+  },
+  {
+    "method": "GET",
+    "path": "/api/books/2",
+    "status": 200
+  }
+]
