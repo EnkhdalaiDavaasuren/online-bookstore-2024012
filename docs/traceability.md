@@ -32,8 +32,8 @@ SQL names below refer to files in `migrations/`. Worker and React names refer to
 | AC-FTS-01 | [002](../specs/002-purchase/spec.md) | 0002_fts | books | App | integration/fts-search, integration/search, ui/App | PASS |
 | AC-FTS-02 | [002](../specs/002-purchase/spec.md) | 0002_fts | books | App | integration/fts-search, integration/search, ui/App | PASS |
 | AC-FTS-03 | [002](../specs/002-purchase/spec.md) | 0002_fts | books | App | integration/fts-search, integration/search, ui/App | PASS |
-| AC-UI-04 | [002](../specs/002-purchase/spec.md) | 0001_initial, 0003_order_outbox | purchase | PurchaseForm | ui/Purchase | Partial — receipt and retry covered. Stock refresh and sold-out/conflict browser scenarios pending |
-| AC-UI-05 | [002](../specs/002-purchase/spec.md) | 0001_initial, 0003_order_outbox | purchase | PurchaseForm | ui/Purchase | Partial — receipt and retry covered. Stock refresh and sold-out/conflict browser scenarios pending |
+| AC-UI-04 | [002](../specs/002-purchase/spec.md) | 0001_initial, 0003_order_outbox | purchase | PurchaseForm | ui/Purchase | PASS. Local Chrome confirmed the receipt and refreshed stock |
+| AC-UI-05 | [002](../specs/002-purchase/spec.md) | 0001_initial, 0003_order_outbox | purchase | PurchaseForm | ui/Purchase | PASS. React verified key reuse, and local Chrome verified both HTTP 409 outcomes and inventory refresh |
 | AC-EVT-01 | [003](../specs/003-events-recommendation/spec.md) | 0003_order_outbox, 0004_event_processing | order-events | OrderEventStatus | integration/order-events | PASS (local) |
 | AC-EVT-02 | [003](../specs/003-events-recommendation/spec.md) | 0003_order_outbox, 0004_event_processing | order-events | OrderEventStatus | integration/order-events | PASS (local) |
 | AC-EVT-03 | [003](../specs/003-events-recommendation/spec.md) | 0003_order_outbox, 0004_event_processing | order-events | OrderEventStatus | integration/order-events | PASS (local) |
@@ -46,7 +46,7 @@ SQL names below refer to files in `migrations/`. Worker and React names refer to
 | AC-RAG-02 | [003](../specs/003-events-recommendation/spec.md) | 0001_initial | recommendations | RecommendationPanel | integration/recommendations | PASS (mock AI and Vectorize bindings) |
 | AC-RAG-03 | [003](../specs/003-events-recommendation/spec.md) | 0001_initial | recommendations | RecommendationPanel | integration/recommendations | PASS (mock AI and Vectorize bindings) |
 | AC-UI-07 | [003](../specs/003-events-recommendation/spec.md) | 0001_initial | recommendations | RecommendationPanel | ui/RecommendationPanel | Partial — prior browser evidence in Session 3 report |
-| AC-SEC-01 | [003](../specs/003-events-recommendation/spec.md) | — | index | SemanticSearch, RecommendationPanel | integration/recommendations | Local 429 verified. See deployment report for remote results |
+| AC-SEC-01 | [003](../specs/003-events-recommendation/spec.md) | — | index | SemanticSearch, RecommendationPanel | integration/recommendations | PASS. Local tests verify 429 before AI invocation. Public smoke also observed 429 |
 | AC-COURSE-01 | [004](../specs/004-university-textbook-store/spec.md) | 0005_courses | courses | ExtensionPanel | integration/courses, ui/ExtensionPanel | PASS |
 | AC-COURSE-02 | [004](../specs/004-university-textbook-store/spec.md) | 0005_courses | courses | ExtensionPanel | integration/courses, ui/ExtensionPanel | PASS |
 | AC-COURSE-03 | [004](../specs/004-university-textbook-store/spec.md) | 0005_courses | courses | ExtensionPanel | integration/courses, ui/ExtensionPanel | PASS |

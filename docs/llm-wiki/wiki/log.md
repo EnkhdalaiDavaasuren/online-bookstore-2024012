@@ -21,6 +21,8 @@ No Ingest, Query, or Lint operation has been run yet.
 - Recorded the React build, 28 passing tests, local D1 and Chrome checks, screenshots, browser request evidence, and traceability. Lab 0 has 13 of 14 deliverables complete. Lab 1 has 32 of 33 complete.
 
 
-- 2026-12-03 � Added [[lab2-purchase-and-fts]] with the approved Session 2 requirements, actual D1 and browser evidence, and concurrency results.
+- 2026-12-03 — Added [[lab2-purchase-and-fts]] with the approved Session 2 requirements, actual D1 and browser evidence, and concurrency results.
 
 - 2026-12-05 — Added [[lab3-events-search-and-textbooks]] and checked its source paths and Review 4 evidence.
+
+- 2026-12-09 — Ingested [[lab4-verification-and-release]] and audited wiki links. Repaired encoding damage in two Lab 2 references and corrected the Lab 2 heading.

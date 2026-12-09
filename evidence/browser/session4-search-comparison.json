@@ -1,0 +1,480 @@
+[
+  {
+    "query": "database",
+    "relevant": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+    ],
+    "mode": "like",
+    "median_ms": 469.12,
+    "runs": [
+      {
+        "status": 200,
+        "ids": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10
+        ],
+        "ms": 461.37,
+        "precision_at_5": 1.0
+      },
+      {
+        "status": 200,
+        "ids": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10
+        ],
+        "ms": 476.87,
+        "precision_at_5": 1.0
+      }
+    ]
+  },
+  {
+    "query": "database",
+    "relevant": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+    ],
+    "mode": "fts",
+    "median_ms": 468.23,
+    "runs": [
+      {
+        "status": 200,
+        "ids": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          7,
+          8,
+          9,
+          10,
+          11
+        ],
+        "ms": 471.92,
+        "precision_at_5": 1.0
+      },
+      {
+        "status": 200,
+        "ids": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          7,
+          8,
+          9,
+          10,
+          11
+        ],
+        "ms": 464.54,
+        "precision_at_5": 1.0
+      }
+    ]
+  },
+  {
+    "query": "database",
+    "relevant": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+    ],
+    "mode": "vectorize",
+    "median_ms": 1071.025,
+    "runs": [
+      {
+        "status": 200,
+        "ids": [
+          7,
+          2,
+          3,
+          8,
+          1
+        ],
+        "ms": 1294.67,
+        "precision_at_5": 1.0
+      },
+      {
+        "status": 200,
+        "ids": [
+          7,
+          2,
+          3,
+          8,
+          1
+        ],
+        "ms": 847.38,
+        "precision_at_5": 1.0
+      }
+    ]
+  },
+  {
+    "query": "SQL",
+    "relevant": [
+      13,
+      8
+    ],
+    "mode": "like",
+    "median_ms": 451.605,
+    "runs": [
+      {
+        "status": 200,
+        "ids": [
+          13
+        ],
+        "ms": 447.88,
+        "precision_at_5": 0.2
+      },
+      {
+        "status": 200,
+        "ids": [
+          13
+        ],
+        "ms": 455.33,
+        "precision_at_5": 0.2
+      }
+    ]
+  },
+  {
+    "query": "SQL",
+    "relevant": [
+      13,
+      8
+    ],
+    "mode": "fts",
+    "median_ms": 503.05000000000007,
+    "runs": [
+      {
+        "status": 200,
+        "ids": [
+          13
+        ],
+        "ms": 524.69,
+        "precision_at_5": 0.2
+      },
+      {
+        "status": 200,
+        "ids": [
+          13
+        ],
+        "ms": 481.41,
+        "precision_at_5": 0.2
+      }
+    ]
+  },
+  {
+    "query": "SQL",
+    "relevant": [
+      13,
+      8
+    ],
+    "mode": "vectorize",
+    "median_ms": 844.8900000000001,
+    "runs": [
+      {
+        "status": 200,
+        "ids": [
+          13,
+          7,
+          8,
+          3,
+          2
+        ],
+        "ms": 831.33,
+        "precision_at_5": 0.4
+      },
+      {
+        "status": 200,
+        "ids": [
+          13,
+          7,
+          8,
+          3,
+          2
+        ],
+        "ms": 858.45,
+        "precision_at_5": 0.4
+      }
+    ]
+  },
+  {
+    "query": "Beginner books for learning databases",
+    "relevant": [
+      1,
+      2,
+      4,
+      7
+    ],
+    "mode": "like",
+    "median_ms": 465.87,
+    "runs": [
+      {
+        "status": 200,
+        "ids": [],
+        "ms": 480.31,
+        "precision_at_5": 0.0
+      },
+      {
+        "status": 200,
+        "ids": [],
+        "ms": 451.43,
+        "precision_at_5": 0.0
+      }
+    ]
+  },
+  {
+    "query": "Beginner books for learning databases",
+    "relevant": [
+      1,
+      2,
+      4,
+      7
+    ],
+    "mode": "fts",
+    "median_ms": 471.125,
+    "runs": [
+      {
+        "status": 200,
+        "ids": [],
+        "ms": 481.04,
+        "precision_at_5": 0.0
+      },
+      {
+        "status": 200,
+        "ids": [],
+        "ms": 461.21,
+        "precision_at_5": 0.0
+      }
+    ]
+  },
+  {
+    "query": "Beginner books for learning databases",
+    "relevant": [
+      1,
+      2,
+      4,
+      7
+    ],
+    "mode": "vectorize",
+    "median_ms": 815.265,
+    "runs": [
+      {
+        "status": 200,
+        "ids": [
+          2,
+          7,
+          4,
+          8,
+          3
+        ],
+        "ms": 822.17,
+        "precision_at_5": 0.6
+      },
+      {
+        "status": 200,
+        "ids": [
+          2,
+          7,
+          4,
+          8,
+          3
+        ],
+        "ms": 808.36,
+        "precision_at_5": 0.6
+      }
+    ]
+  },
+  {
+    "query": "How to organize data",
+    "relevant": [
+      1,
+      2,
+      6,
+      7
+    ],
+    "mode": "like",
+    "median_ms": 463.38,
+    "runs": [
+      {
+        "status": 200,
+        "ids": [],
+        "ms": 460.89,
+        "precision_at_5": 0.0
+      },
+      {
+        "status": 200,
+        "ids": [],
+        "ms": 465.87,
+        "precision_at_5": 0.0
+      }
+    ]
+  },
+  {
+    "query": "How to organize data",
+    "relevant": [
+      1,
+      2,
+      6,
+      7
+    ],
+    "mode": "fts",
+    "median_ms": 488.455,
+    "runs": [
+      {
+        "status": 200,
+        "ids": [],
+        "ms": 481.78,
+        "precision_at_5": 0.0
+      },
+      {
+        "status": 200,
+        "ids": [],
+        "ms": 495.13,
+        "precision_at_5": 0.0
+      }
+    ]
+  },
+  {
+    "query": "How to organize data",
+    "relevant": [
+      1,
+      2,
+      6,
+      7
+    ],
+    "mode": "vectorize",
+    "median_ms": 853.5799999999999,
+    "runs": [
+      {
+        "status": 200,
+        "ids": [
+          7,
+          2,
+          1,
+          6,
+          8
+        ],
+        "ms": 851.68,
+        "precision_at_5": 0.8
+      },
+      {
+        "status": 200,
+        "ids": [
+          7,
+          2,
+          1,
+          6,
+          8
+        ],
+        "ms": 855.48,
+        "precision_at_5": 0.8
+      }
+    ]
+  },
+  {
+    "query": "Books about financial reporting",
+    "relevant": [],
+    "mode": "like",
+    "median_ms": 466.725,
+    "runs": [
+      {
+        "status": 200,
+        "ids": [],
+        "ms": 480.5,
+        "precision_at_5": 0.0
+      },
+      {
+        "status": 200,
+        "ids": [],
+        "ms": 452.95,
+        "precision_at_5": 0.0
+      }
+    ]
+  },
+  {
+    "query": "Books about financial reporting",
+    "relevant": [],
+    "mode": "fts",
+    "median_ms": 503.88,
+    "runs": [
+      {
+        "status": 200,
+        "ids": [],
+        "ms": 504.33,
+        "precision_at_5": 0.0
+      },
+      {
+        "status": 200,
+        "ids": [],
+        "ms": 503.43,
+        "precision_at_5": 0.0
+      }
+    ]
+  },
+  {
+    "query": "Books about financial reporting",
+    "relevant": [],
+    "mode": "vectorize",
+    "median_ms": 740.585,
+    "runs": [
+      {
+        "status": 200,
+        "ids": [],
+        "ms": 883.07,
+        "precision_at_5": 0.0
+      },
+      {
+        "status": 200,
+        "ids": [],
+        "ms": 598.1,
+        "precision_at_5": 0.0
+      }
+    ]
+  }
+]

@@ -1,0 +1,216 @@
+{
+  "url": "https://online-bookstore-2024012-live.js123456.workers.dev",
+  "checks": {
+    "home": {
+      "status": 200,
+      "data": 337
+    },
+    "bundle": {
+      "status": 200,
+      "data": 1266283
+    },
+    "health": {
+      "status": 200,
+      "data": {
+        "status": "ok",
+        "database": {
+          "ok": 1
+        }
+      }
+    },
+    "catalog": {
+      "status": 200,
+      "data": [
+        {
+          "book_id": 1,
+          "category_id": 1,
+          "title": "Database Foundations",
+          "author": "Avery Example",
+          "isbn": "9780000000001",
+          "price_cents": 2499,
+          "stock": 8
+        },
+        {
+          "book_id": 2,
+          "category_id": 1,
+          "title": "Database Design Basics",
+          "author": "Blake Sample",
+          "isbn": "9780000000002",
+          "price_cents": 3199,
+          "stock": 5
+        },
+        {
+          "book_id": 3,
+          "category_id": 1,
+          "title": "Advanced Database Systems",
+          "author": "Casey Demo",
+          "isbn": "9780000000003",
+          "price_cents": 4299,
+          "stock": 4
+        },
+        {
+          "book_id": 4,
+          "category_id": 1,
+          "title": "Database Theory Workbook",
+          "author": "Drew Fictional",
+          "isbn": "9780000000004",
+          "price_cents": 1999,
+          "stock": 12
+        },
+        {
+          "book_id": 5,
+          "category_id": 1,
+          "title": "Reliable Database Applications",
+          "author": "Emery Test",
+          "isbn": "9780000000005",
+          "price_cents": 3599,
+          "stock": 3
+        },
+        {
+          "book_id": 6,
+          "category_id": 1,
+          "title": "Database Indexing in Practice",
+          "author": "Finley Example",
+          "isbn": "9780000000006",
+          "price_cents": 2899,
+          "stock": 6
+        },
+        {
+          "book_id": 7,
+          "category_id": 1,
+          "title": "Modern Database Concepts",
+          "author": "Gray Sample",
+          "isbn": "9780000000007",
+          "price_cents": 3999,
+          "stock": 2
+        },
+        {
+          "book_id": 8,
+          "category_id": 1,
+          "title": "Database Query Patterns",
+          "author": "Harper Demo",
+          "isbn": "9780000000008",
+          "price_cents": 2799,
+          "stock": 9
+        },
+        {
+          "book_id": 9,
+          "category_id": 1,
+          "title": "Database Systems Review",
+          "author": "Indigo Fictional",
+          "isbn": "9780000000009",
+          "price_cents": 2299,
+          "stock": 7
+        },
+        {
+          "book_id": 10,
+          "category_id": 1,
+          "title": "Building Database Services",
+          "author": "Jules Test",
+          "isbn": "9780000000010",
+          "price_cents": 4499,
+          "stock": 1
+        },
+        {
+          "book_id": 11,
+          "category_id": 1,
+          "title": "Database Security Essentials",
+          "author": "Kai Example",
+          "isbn": "9780000000011",
+          "price_cents": 3399,
+          "stock": 4
+        },
+        {
+          "book_id": 12,
+          "category_id": 1,
+          "title": "Database Performance Notes",
+          "author": "Lane Sample",
+          "isbn": "9780000000012",
+          "price_cents": 2999,
+          "stock": 5
+        },
+        {
+          "book_id": 13,
+          "category_id": 2,
+          "title": "Practical SQL Patterns",
+          "author": "Morgan Demo",
+          "isbn": "9780000000013",
+          "price_cents": 1899,
+          "stock": 10
+        },
+        {
+          "book_id": 14,
+          "category_id": 3,
+          "title": "The Paper Lantern",
+          "author": "Nico Fictional",
+          "isbn": "9780000000014",
+          "price_cents": 1599,
+          "stock": 14
+        }
+      ]
+    },
+    "detail": {
+      "status": 200,
+      "data": {
+        "book_id": 13,
+        "category_id": 2,
+        "title": "Practical SQL Patterns",
+        "author": "Morgan Demo",
+        "isbn": "9780000000013",
+        "price_cents": 1899,
+        "stock": 10
+      }
+    },
+    "missing": {
+      "status": 404,
+      "data": {
+        "error": "Book not found"
+      }
+    },
+    "courses": {
+      "status": 200,
+      "data": {
+        "course": {
+          "course_id": 1,
+          "course_code": "DT301",
+          "title": "Database Theory and Application"
+        },
+        "books": [
+          {
+            "book_id": 1,
+            "category_id": 1,
+            "title": "Database Foundations",
+            "author": "Avery Example",
+            "isbn": "9780000000001",
+            "price_cents": 2499,
+            "stock": 8,
+            "requirement_type": "required"
+          },
+          {
+            "book_id": 4,
+            "category_id": 1,
+            "title": "Database Theory Workbook",
+            "author": "Drew Fictional",
+            "isbn": "9780000000004",
+            "price_cents": 1999,
+            "stock": 12,
+            "requirement_type": "recommended"
+          }
+        ]
+      }
+    },
+    "write_guard": {
+      "status": 403,
+      "data": {
+        "error": {
+          "code": "WRITES_DISABLED",
+          "message": "Purchases are disabled."
+        }
+      }
+    },
+    "ai_rate_limit": [
+      200,
+      429
+    ]
+  }
+}
