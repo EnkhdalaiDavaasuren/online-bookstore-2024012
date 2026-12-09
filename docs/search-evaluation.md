@@ -1,6 +1,6 @@
 # Session 4 search evaluation
 
-On December 9, 2026, the same five queries ran twice through each public search mode against 14 synthetic books. All 30 requests returned HTTP 200, with identical rankings across the two runs per query and mode. Latency includes the HTTP round trip and reading the response body. Precision@5 divides the number of manually labeled relevant IDs in the first five positions by five. The [raw requests and judgments](../evidence/browser/session4-search-comparison.json) contain the two timings and the per-query relevance sets.
+On December 9, 2026, the same five queries ran twice through each public search mode against 14 synthetic books. All 30 requests returned HTTP 200, with identical rankings across the two runs per query and mode. Latency includes the HTTP round trip and reading the response body. Precision@5 divides the number of manually labeled relevant IDs in the first five positions by five. The semantic measurements used the initial index. A subsequent check against the dedicated demo index reproduced all five semantic rankings. [Raw measurements and judgments](../evidence/browser/session4-search-comparison.json) · [Dedicated index verification](../evidence/deployments/session4-demo-smoke.json)
 
 | Query | Mode | Returned book IDs | Median ms | Precision@5 |
 | --- | --- | --- | ---: | ---: |
