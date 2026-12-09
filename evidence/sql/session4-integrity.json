@@ -1,0 +1,50 @@
+﻿[
+  {
+    "results": [],
+    "success": true,
+    "meta": {
+      "duration": 0
+    }
+  },
+  {
+    "results": [
+      {
+        "course_code": "CS205",
+        "book_id": 1,
+        "requirement_type": "recommended"
+      },
+      {
+        "course_code": "CS205",
+        "book_id": 13,
+        "requirement_type": "required"
+      },
+      {
+        "course_code": "DT301",
+        "book_id": 1,
+        "requirement_type": "required"
+      },
+      {
+        "course_code": "DT301",
+        "book_id": 4,
+        "requirement_type": "recommended"
+      }
+    ],
+    "success": true,
+    "meta": {
+      "duration": 0
+    }
+  },
+  {
+    "results": [
+      {
+        "processed": 4,
+        "order_quantity": 7,
+        "projected_quantity": 7
+      }
+    ],
+    "success": true,
+    "meta": {
+      "duration": 2
+    }
+  }
+]

@@ -1,0 +1,23 @@
+{
+  "sold_out": {
+    "status": 409,
+    "body": {
+      "error": {
+        "code": "INSUFFICIENT_STOCK",
+        "message": "Available copies: 0."
+      }
+    },
+    "alert": "Not enough stock. Available copies: 0.",
+    "inventory": "Sold out"
+  },
+  "key_conflict": {
+    "status": 409,
+    "body": {
+      "error": {
+        "code": "IDEMPOTENCY_CONFLICT",
+        "message": "This request key belongs to a different purchase."
+      }
+    },
+    "alert": "This request key belongs to a different purchase. Submit again to start a new purchase."
+  }
+}

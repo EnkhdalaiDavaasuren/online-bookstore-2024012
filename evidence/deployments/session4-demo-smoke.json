@@ -1,0 +1,106 @@
+{
+  "url": "https://online-bookstore-2024012-live.js123456.workers.dev",
+  "index": "bookstore-books-demo",
+  "vector_count": 14,
+  "worker_version": "07b2fc7e-5e39-4901-a9d8-f7182c8aa0b9",
+  "home": 200,
+  "health": {
+    "status": "ok",
+    "database": {
+      "ok": 1
+    }
+  },
+  "search": [
+    {
+      "query": "database",
+      "status": 200,
+      "ids": [
+        7,
+        2,
+        3,
+        8,
+        1
+      ],
+      "ms": 1541.39
+    },
+    {
+      "query": "SQL",
+      "status": 200,
+      "ids": [
+        13,
+        7,
+        8,
+        3,
+        2
+      ],
+      "ms": 781.32
+    },
+    {
+      "query": "Beginner books for learning databases",
+      "status": 200,
+      "ids": [
+        2,
+        7,
+        4,
+        8,
+        3
+      ],
+      "ms": 835.17
+    },
+    {
+      "query": "How to organize data",
+      "status": 200,
+      "ids": [
+        7,
+        2,
+        1,
+        6,
+        8
+      ],
+      "ms": 836.61
+    },
+    {
+      "query": "Books about financial reporting",
+      "status": 200,
+      "ids": [],
+      "ms": 626.14
+    }
+  ],
+  "recommendations": {
+    "status": "ok",
+    "books": [
+      {
+        "book_id": 2,
+        "category_id": 1,
+        "title": "Database Design Basics",
+        "author": "Blake Sample",
+        "isbn": "9780000000002",
+        "price_cents": 3199,
+        "stock": 5,
+        "score": 0.6190338,
+        "reason": "A starting point for this topic."
+      },
+      {
+        "book_id": 13,
+        "category_id": 2,
+        "title": "Practical SQL Patterns",
+        "author": "Morgan Demo",
+        "isbn": "9780000000013",
+        "price_cents": 1899,
+        "stock": 10,
+        "score": 0.61694133,
+        "reason": "An option for putting the topic into practice."
+      }
+    ],
+    "explanation": "Suggested books from the catalog."
+  },
+  "write_guard": {
+    "status": 403,
+    "body": {
+      "error": {
+        "code": "WRITES_DISABLED",
+        "message": "Purchases are disabled."
+      }
+    }
+  }
+}

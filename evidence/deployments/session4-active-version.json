@@ -1,0 +1,27 @@
+{
+  "url": "https://online-bookstore-2024012-live.js123456.workers.dev",
+  "worker_version": "6d2a7926-e4e3-4bc2-bad4-78ef83c18186",
+  "home": 200,
+  "health": {
+    "status": "ok",
+    "database": {
+      "ok": 1
+    }
+  },
+  "semantic_ids": [
+    13,
+    7,
+    8,
+    3,
+    2
+  ],
+  "write_guard": {
+    "status": 403,
+    "body": {
+      "error": {
+        "code": "WRITES_DISABLED",
+        "message": "Purchases are disabled."
+      }
+    }
+  }
+}

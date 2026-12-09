@@ -8,6 +8,8 @@
 - [[test-results-and-lessons|Test results and lessons]] — Recorded migration/seed outcomes, foreign-key check, Vitest/typecheck results, and CHG-001 regression evidence. Source: `docs/llm-wiki/raw/projects/catalog-search-verification.md`.
 - [[log|Wiki log]] — Append-only ingestion and lint operation history. Source inventory: `docs/llm-wiki/raw/proposal.md` and the four evidence snapshots listed above.
 
-- [[lab2-purchase-and-fts]] � Session 2 design, acceptance-criteria results, concurrency experiments, and local evidence.
+- [[lab2-purchase-and-fts]] — Session 2 design, acceptance-criteria results, concurrency experiments, and local evidence.
 
 - [[lab3-events-search-and-textbooks]] — Queue recovery, semantic retrieval, grounded recommendations, course assignments and verification evidence.
+
+- [[lab4-verification-and-release]] — Acceptance traceability, CI, search evaluation and Cloudflare evidence.

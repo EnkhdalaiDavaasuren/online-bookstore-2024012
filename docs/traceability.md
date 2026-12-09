@@ -1,19 +1,58 @@
-# Lab 1 requirements traceability
+# Session 4 acceptance traceability
 
-| Requirement | Implementation | Verification |
-| --- | --- | --- |
-| AC-SEARCH-01 Title and author substring matches, ordered by ID | `src/books.ts` | `tests/integration/search.test.ts`. Local D1 and Chrome returned IDs 1–10 in the same order. |
-| AC-SEARCH-02 ASCII case-insensitive matching | `src/books.ts` | `tests/integration/search.test.ts`. Earlier local HTTP checks compared `database` and `DATABASE`. |
-| AC-SEARCH-03 Empty result | `src/books.ts`, `client/App.tsx` | `tests/integration/search.test.ts`, `tests/ui/App.test.tsx`. Chrome displayed the empty state for an unknown term. |
-| AC-SEARCH-04 Maximum of ten results | `src/books.ts` | `tests/integration/search.test.ts`. Local D1 and Chrome returned ten results for the 12 seeded database titles. |
-| AC-SEARCH-05 Missing or empty input returns 400 | `src/index.ts` | `tests/integration/search.test.ts`. Earlier local HTTP checks returned 400 for both forms. |
-| AC-SEARCH-06 Trim boundary whitespace | `src/index.ts` | `tests/integration/search.test.ts`. Chrome sent the padded query and displayed IDs 1–10. Earlier HTTP checks confirmed equality with the plain query and rejection of whitespace-only input. |
-| AC-BOOK-01/02 Ordered catalog, record fields and detail 404 | `src/books.ts`, `src/index.ts` | `tests/integration/books-list.test.ts`, `tests/integration/book-details.test.ts`. Local HTTP served 14 seeded books and the specified 404 for an unknown ID. |
-| AC-CATEGORY-01/02 Ordered category records and empty list | `src/books.ts`, `src/index.ts` | `tests/integration/categories.test.ts`. Local HTTP category route returned 200. |
-| AC-HEALTH-01 D1 health check | `src/index.ts`, `client/App.tsx` | `tests/integration/health.test.ts`, `tests/ui/App.test.tsx`. Chrome received HTTP 200 and displayed “Database connected.” Local SQL returned `ok = 1`. |
-| AC-UI-01 Initial catalog and book cards | `client/App.tsx`, `public/index.html` | `tests/ui/App.test.tsx`. Chrome displayed 14 cards from the local API. |
-| AC-UI-02 Server-side search and empty state | `client/App.tsx` | `tests/ui/App.test.tsx`. Chrome compared the search response titles with the rendered cards, checked the empty state, and restored the full catalog. |
-| AC-UI-03 Detail and request states | `client/App.tsx` | `tests/ui/App.test.tsx`. Chrome fetched book 1 and restored the prior search results after closing detail. The UI suite covers loading and request failure. |
-| Six-table relational model, key and value constraints | `migrations/0001_initial.sql` | `tests/integration/database.test.ts`. Local D1 `PRAGMA foreign_key_check` returned zero rows. |
+Local regression run on December 9, 2026 against application commit `247589ff75ec623161ff3e5914f26791432d0d4d`. The React build, TypeScript typecheck, 42 Worker/D1 tests and 10 React tests passed. The purchase concurrency suite exercised 20 independent last-copy races. See [Session 3 verification](session3-report.md) for archived browser, Queue recovery and D1 evidence.
+
+SQL names below refer to files in `migrations/`. Worker and React names refer to `src/*.ts` and `client/*.tsx`. Test names refer to `tests/**/*.test.ts` and `tests/**/*.test.tsx`. The result describes the evidence available for each criterion.
+
+| Acceptance criterion | Spec | SQL | Worker | React | Automated test | Result |
+| --- | --- | --- | --- | --- | --- | --- |
+| AC-SEARCH-01 | [001](../specs/001-catalog-search/spec.md) | 0001_initial | books | App | integration/search | PASS |
+| AC-SEARCH-02 | [001](../specs/001-catalog-search/spec.md) | 0001_initial | books | App | integration/search | PASS |
+| AC-SEARCH-03 | [001](../specs/001-catalog-search/spec.md) | 0001_initial | books | App | integration/search | PASS |
+| AC-SEARCH-04 | [001](../specs/001-catalog-search/spec.md) | 0001_initial | books | App | integration/search | PASS |
+| AC-SEARCH-05 | [001](../specs/001-catalog-search/spec.md) | 0001_initial | books | App | integration/search | PASS |
+| AC-SEARCH-06 | [001](../specs/001-catalog-search/spec.md) | 0001_initial | books | App | integration/search | PASS |
+| AC-BOOK-01 | [001](../specs/001-catalog-search/spec.md) | 0001_initial | books | App | integration/books-list, integration/book-details, integration/search | PASS |
+| AC-BOOK-02 | [001](../specs/001-catalog-search/spec.md) | 0001_initial | books | App | integration/books-list, integration/book-details, integration/search | PASS |
+| AC-CATEGORY-01 | [001](../specs/001-catalog-search/spec.md) | 0001_initial | books | — | integration/categories | PASS |
+| AC-CATEGORY-02 | [001](../specs/001-catalog-search/spec.md) | 0001_initial | books | — | integration/categories | PASS |
+| AC-HEALTH-01 | [001](../specs/001-catalog-search/spec.md) | SELECT 1 | index | App | integration/health, ui/App | PASS |
+| AC-UI-01 | [001](../specs/001-catalog-search/spec.md) | 0001_initial | books | App | ui/App and React build | PASS |
+| AC-UI-02 | [001](../specs/001-catalog-search/spec.md) | 0001_initial | books | App | ui/App | Partial — full browser and request-state coverage pending |
+| AC-UI-03 | [001](../specs/001-catalog-search/spec.md) | 0001_initial | books | App | ui/App | Partial — full browser and request-state coverage pending |
+| AC-ORDER-01 | [002](../specs/002-purchase/spec.md) | 0001_initial, 0003_order_outbox | purchase | PurchaseForm | integration/purchase, integration/purchase-concurrency, integration/purchase-disabled | PASS (local) |
+| AC-ORDER-02 | [002](../specs/002-purchase/spec.md) | 0001_initial, 0003_order_outbox | purchase | PurchaseForm | integration/purchase, integration/purchase-concurrency, integration/purchase-disabled | PASS (local) |
+| AC-ORDER-03 | [002](../specs/002-purchase/spec.md) | 0001_initial, 0003_order_outbox | purchase | PurchaseForm | integration/purchase, integration/purchase-concurrency, integration/purchase-disabled | PASS (local) |
+| AC-ORDER-04 | [002](../specs/002-purchase/spec.md) | 0001_initial, 0003_order_outbox | purchase | PurchaseForm | integration/purchase, integration/purchase-concurrency, integration/purchase-disabled | PASS (local) |
+| AC-ORDER-05 | [002](../specs/002-purchase/spec.md) | 0001_initial, 0003_order_outbox | purchase | PurchaseForm | integration/purchase, integration/purchase-concurrency, integration/purchase-disabled | PASS (local) |
+| AC-ORDER-06 | [002](../specs/002-purchase/spec.md) | 0001_initial, 0003_order_outbox | purchase | PurchaseForm | integration/purchase, integration/purchase-concurrency, integration/purchase-disabled | PASS (local) |
+| AC-ORDER-07 | [002](../specs/002-purchase/spec.md) | 0001_initial, 0003_order_outbox | purchase | PurchaseForm | integration/purchase, integration/purchase-concurrency, integration/purchase-disabled | PASS (local) |
+| AC-ORDER-08 | [002](../specs/002-purchase/spec.md) | 0001_initial, 0003_order_outbox | purchase | PurchaseForm | integration/purchase, integration/purchase-concurrency, integration/purchase-disabled | PASS (local) |
+| AC-ORDER-09 | [002](../specs/002-purchase/spec.md) | 0001_initial, 0003_order_outbox | purchase | PurchaseForm | integration/purchase, integration/purchase-concurrency, integration/purchase-disabled | PASS (local) |
+| AC-FTS-01 | [002](../specs/002-purchase/spec.md) | 0002_fts | books | App | integration/fts-search, integration/search, ui/App | PASS |
+| AC-FTS-02 | [002](../specs/002-purchase/spec.md) | 0002_fts | books | App | integration/fts-search, integration/search, ui/App | PASS |
+| AC-FTS-03 | [002](../specs/002-purchase/spec.md) | 0002_fts | books | App | integration/fts-search, integration/search, ui/App | PASS |
+| AC-UI-04 | [002](../specs/002-purchase/spec.md) | 0001_initial, 0003_order_outbox | purchase | PurchaseForm | ui/Purchase | PASS. Local Chrome confirmed the receipt and refreshed stock |
+| AC-UI-05 | [002](../specs/002-purchase/spec.md) | 0001_initial, 0003_order_outbox | purchase | PurchaseForm | ui/Purchase | PASS. React verified key reuse, and local Chrome verified both HTTP 409 outcomes and inventory refresh |
+| AC-EVT-01 | [003](../specs/003-events-recommendation/spec.md) | 0003_order_outbox, 0004_event_processing | order-events | OrderEventStatus | integration/order-events | PASS (local) |
+| AC-EVT-02 | [003](../specs/003-events-recommendation/spec.md) | 0003_order_outbox, 0004_event_processing | order-events | OrderEventStatus | integration/order-events | PASS (local) |
+| AC-EVT-03 | [003](../specs/003-events-recommendation/spec.md) | 0003_order_outbox, 0004_event_processing | order-events | OrderEventStatus | integration/order-events | PASS (local) |
+| AC-EVT-04 | [003](../specs/003-events-recommendation/spec.md) | 0003_order_outbox, 0004_event_processing | order-events | OrderEventStatus | integration/order-events | PASS (local) |
+| AC-EVT-05 | [003](../specs/003-events-recommendation/spec.md) | 0003_order_outbox, 0004_event_processing | order-events | OrderEventStatus | integration/order-events | PASS (local) |
+| AC-SEM-01 | [003](../specs/003-events-recommendation/spec.md) | 0001_initial | semantic | SemanticSearch | integration/semantic | PASS (mock AI and Vectorize bindings) |
+| AC-SEM-02 | [003](../specs/003-events-recommendation/spec.md) | 0001_initial | semantic | SemanticSearch | integration/semantic | PASS (mock AI and Vectorize bindings) |
+| AC-UI-06 | [003](../specs/003-events-recommendation/spec.md) | 0001_initial, 0004_event_processing | semantic, order-events | SemanticSearch, OrderEventStatus | ui/SemanticSearch, ui/OrderEventStatus | Partial — prior browser evidence in Session 3 report |
+| AC-RAG-01 | [003](../specs/003-events-recommendation/spec.md) | 0001_initial | recommendations | RecommendationPanel | integration/recommendations | PASS (mock AI and Vectorize bindings) |
+| AC-RAG-02 | [003](../specs/003-events-recommendation/spec.md) | 0001_initial | recommendations | RecommendationPanel | integration/recommendations | PASS (mock AI and Vectorize bindings) |
+| AC-RAG-03 | [003](../specs/003-events-recommendation/spec.md) | 0001_initial | recommendations | RecommendationPanel | integration/recommendations | PASS (mock AI and Vectorize bindings) |
+| AC-UI-07 | [003](../specs/003-events-recommendation/spec.md) | 0001_initial | recommendations | RecommendationPanel | ui/RecommendationPanel | Partial — prior browser evidence in Session 3 report |
+| AC-SEC-01 | [003](../specs/003-events-recommendation/spec.md) | — | index | SemanticSearch, RecommendationPanel | integration/recommendations | PASS. Local tests verify 429 before AI invocation. Public smoke also observed 429 |
+| AC-COURSE-01 | [004](../specs/004-university-textbook-store/spec.md) | 0005_courses | courses | ExtensionPanel | integration/courses, ui/ExtensionPanel | PASS |
+| AC-COURSE-02 | [004](../specs/004-university-textbook-store/spec.md) | 0005_courses | courses | ExtensionPanel | integration/courses, ui/ExtensionPanel | PASS |
+| AC-COURSE-03 | [004](../specs/004-university-textbook-store/spec.md) | 0005_courses | courses | ExtensionPanel | integration/courses, ui/ExtensionPanel | PASS |
+| AC-COURSE-04 | [004](../specs/004-university-textbook-store/spec.md) | 0005_courses | courses | ExtensionPanel | integration/courses, ui/ExtensionPanel | PASS |
+| AC-COURSE-05 | [004](../specs/004-university-textbook-store/spec.md) | 0005_courses | courses | ExtensionPanel | integration/courses, ui/ExtensionPanel | PASS |
+| AC-COURSE-06 | [004](../specs/004-university-textbook-store/spec.md) | 0005_courses | courses | ExtensionPanel | integration/courses, ui/ExtensionPanel | PASS |
+| AC-COURSE-07 | [004](../specs/004-university-textbook-store/spec.md) | 0005_courses | courses | ExtensionPanel | integration/courses, ui/ExtensionPanel | PASS |
 
 Browser evidence is available in [Lab 0 screenshot](llm-wiki/wiki/evidence/lab0-browser.png), [Lab 1 screenshot](llm-wiki/wiki/evidence/lab1-search.png), and [captured API requests](llm-wiki/wiki/evidence/lab1-browser-network.json).
