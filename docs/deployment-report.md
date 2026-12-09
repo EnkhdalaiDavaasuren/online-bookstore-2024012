@@ -16,4 +16,16 @@ D1 had no bookstore tables before deployment. The pre-migration Time Travel book
 
 [HTTP smoke evidence](../evidence/deployments/session4-smoke.json) · [Remote purchase guard SQL](../evidence/sql/session4-remote-purchase.json) · [Search evaluation](search-evaluation.md) · [Recommendation output](../evidence/deployments/session4-ai-browser.json)
 
-Cloudflare initially reported zero queryable vectors after accepting the 14 embeddings. The previous release temporarily served the public site while the index populated. Once Cloudflare reported all 14 vectors, the dedicated release was reactivated. All five semantic rankings matched the baseline, recommendations matched current D1 records, and purchases returned HTTP 403. The public write guard blocks the normal purchase path, so purchase and Queue processing were verified in the isolated local environment. [Final demo smoke results](../evidence/deployments/session4-demo-smoke.json)
+Cloudflare initially reported zero queryable vectors after accepting the 14 embeddings. The previous release temporarily served the public site while the index populated. Once Cloudflare reported all 14 vectors, the dedicated release was reactivated. All five semantic rankings matched the baseline, recommendations matched current D1 records, and purchases returned HTTP 403. [Final demo smoke results](../evidence/deployments/session4-demo-smoke.json)
+
+## Remote Queue and scheduled recovery
+
+On December 9, 2026, a private Cloudflare verification Worker used the production scheduled handler and Queue consumer from merge `37652fa4da1a0667b5a411226864ba4976a42a74`, with its own Queue and D1 database. Worker version `913ac27a-c5b2-4d00-95c9-ea2505c3130a` had no public HTTP route. The database used synthetic fixtures and the repository's five migrations.
+
+| Case | Observed Cloudflare result |
+| --- | --- |
+| Duplicate delivery | Event 101, for two copies, arrived twice through the Queue. D1 recorded one inbox row for it. |
+| Scheduled recovery | Event 102, for three copies, started with null publication and processing timestamps. The first Cron invocation saw one unpublished event, published it, and the Queue consumer processed it. |
+| Empty drain | The next Cron invocation saw zero unpublished events. The two inbox rows and projected quantity of five matched the two orders' authoritative line-item total. |
+
+The wrapper recorded delivery IDs and each Cron invocation's initial unpublished count. After collecting the evidence, the verification schedule was removed and Cloudflare reported zero registered schedules for the test Worker. The public demo remained read-only during the check. Retry paths with injected publication and consumer failures were exercised in the local integration suite. [Remote D1 evidence](../evidence/deployments/session4-remote-queue.json) · [Snapshot query](../evidence/deployments/session4-remote-queue-query.sql)

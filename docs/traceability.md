@@ -34,10 +34,10 @@ SQL names below refer to files in `migrations/`. Worker and React names refer to
 | AC-FTS-03 | [002](../specs/002-purchase/spec.md) | 0002_fts | books | App | integration/fts-search, integration/search, ui/App | PASS |
 | AC-UI-04 | [002](../specs/002-purchase/spec.md) | 0001_initial, 0003_order_outbox | purchase | PurchaseForm | ui/Purchase | PASS. Local Chrome confirmed the receipt and refreshed stock |
 | AC-UI-05 | [002](../specs/002-purchase/spec.md) | 0001_initial, 0003_order_outbox | purchase | PurchaseForm | ui/Purchase | PASS. React verified key reuse, and local Chrome verified both HTTP 409 outcomes and inventory refresh |
-| AC-EVT-01 | [003](../specs/003-events-recommendation/spec.md) | 0003_order_outbox, 0004_event_processing | order-events | OrderEventStatus | integration/order-events | PASS (local) |
-| AC-EVT-02 | [003](../specs/003-events-recommendation/spec.md) | 0003_order_outbox, 0004_event_processing | order-events | OrderEventStatus | integration/order-events | PASS (local) |
+| AC-EVT-01 | [003](../specs/003-events-recommendation/spec.md) | 0003_order_outbox, 0004_event_processing | order-events | OrderEventStatus | integration/order-events | PASS. Local publish path and isolated Cloudflare scheduled publication confirmed |
+| AC-EVT-02 | [003](../specs/003-events-recommendation/spec.md) | 0003_order_outbox, 0004_event_processing | order-events | OrderEventStatus | integration/order-events | PASS. Isolated Cloudflare replay produced one inbox row per event and correct sales |
 | AC-EVT-03 | [003](../specs/003-events-recommendation/spec.md) | 0003_order_outbox, 0004_event_processing | order-events | OrderEventStatus | integration/order-events | PASS (local) |
-| AC-EVT-04 | [003](../specs/003-events-recommendation/spec.md) | 0003_order_outbox, 0004_event_processing | order-events | OrderEventStatus | integration/order-events | PASS (local) |
+| AC-EVT-04 | [003](../specs/003-events-recommendation/spec.md) | 0003_order_outbox, 0004_event_processing | order-events | OrderEventStatus | integration/order-events | PASS. Cloudflare Cron recovered one unpublished event, then drained an empty outbox |
 | AC-EVT-05 | [003](../specs/003-events-recommendation/spec.md) | 0003_order_outbox, 0004_event_processing | order-events | OrderEventStatus | integration/order-events | PASS (local) |
 | AC-SEM-01 | [003](../specs/003-events-recommendation/spec.md) | 0001_initial | semantic | SemanticSearch | integration/semantic | PASS (mock AI and Vectorize bindings) |
 | AC-SEM-02 | [003](../specs/003-events-recommendation/spec.md) | 0001_initial | semantic | SemanticSearch | integration/semantic | PASS (mock AI and Vectorize bindings) |
@@ -56,3 +56,5 @@ SQL names below refer to files in `migrations/`. Worker and React names refer to
 | AC-COURSE-07 | [004](../specs/004-university-textbook-store/spec.md) | 0005_courses | courses | ExtensionPanel | integration/courses, ui/ExtensionPanel | PASS |
 
 Browser evidence is available in [Lab 0 screenshot](llm-wiki/wiki/evidence/lab0-browser.png), [Lab 1 screenshot](llm-wiki/wiki/evidence/lab1-search.png), and [captured API requests](llm-wiki/wiki/evidence/lab1-browser-network.json).
+
+[Remote Queue and Cron evidence](../evidence/deployments/session4-remote-queue.json) was captured December 9, 2026 using merged application commit `37652fa4da1a0667b5a411226864ba4976a42a74`.
