@@ -20,6 +20,7 @@
     ],
     "env": {
         "live": {
+            "vars": { "WRITES_ENABLED": "false" },
             "ai": { "binding": "AI" },
             "vectorize": [{ "binding": "BOOK_VECTORS", "index_name": "bookstore-books", "remote": true }],
             "ratelimits": [{ "name": "AI_RATE_LIMIT", "namespace_id": "301", "simple": { "limit": 10, "period": 60 } }],
