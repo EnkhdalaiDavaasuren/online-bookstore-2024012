@@ -50,6 +50,22 @@ it("returns explicit no-match and skips generation when no verified books exist"
   expect(run).toHaveBeenCalledOnce();
 });
 
+it.each(["invalid JSON", "generation error"])("returns verified catalog matches after %s", async (failure) => {
+  const { env, run } = services([{ id: "999", score: 0.95 }, { id: "1", score: 0.85 }]);
+  run.mockReset().mockResolvedValueOnce({ data: [Array(384).fill(0.1)] });
+  if (failure === "invalid JSON") run.mockResolvedValueOnce({ response: '{"selections": [' });
+  else run.mockRejectedValueOnce(new Error("Generation unavailable"));
+
+  const response = await worker.fetch(request(), env);
+  expect(response.status).toBe(200);
+  expect(await response.json()).toMatchObject({
+    status: "ok",
+    explanation: "AI recommendations are temporarily unavailable. Here are the closest catalog matches.",
+    books: [{ book_id: 1, stock: 4, price_cents: 2350 }],
+  });
+  expect(run).toHaveBeenCalledTimes(2);
+});
+
 it("rate-limits both endpoints before invoking AI and identifies unavailable bindings", async () => {
   const { env, run } = services([], false);
   expect((await worker.fetch(request(), env)).status).toBe(429);
