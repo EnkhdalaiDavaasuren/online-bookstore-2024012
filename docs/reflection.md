@@ -30,7 +30,7 @@ In the instructor-seeded fault exercise, a category filter returned unrelated da
 
 ## 7. Verification evidence
 
-The build, typecheck, 42 Worker/D1 tests and 10 React tests passed. Chrome exercised the local purchase path and the deployed catalog. The remote smoke test confirmed HTTP 403 for purchases and observed HTTP 429 from the AI rate limit. The search experiment recorded result IDs, latency and Precision@5 for five queries on the same synthetic catalog. [Session 4 evidence](session4-evidence.md)
+The build, typecheck, 42 Worker/D1 tests and 10 React tests passed. Chrome exercised the local purchase path and the deployed catalog. The remote smoke test confirmed HTTP 403 for purchases and observed HTTP 429 from the AI rate limit. In the isolated Cloudflare Queue test, duplicate delivery created one inbox row for the repeated event and scheduled recovery processed a second event. The next Cron invocation found an empty outbox, and projected sales matched the five ordered copies. The search experiment recorded result IDs, latency and Precision@5 for five queries on the same synthetic catalog. [Session 4 evidence](session4-evidence.md)
 
 I would keep one trace from each requirement to a test or observed result. During browser verification, a text assertion failed after the purchase had already committed. Reading D1 exposed that distinction and helped explain why the retry produced a second order. An assertion failure describes what the test failed to observe. Database state identifies what the application actually committed. [Browser verification](browser-test-report.md)
 
